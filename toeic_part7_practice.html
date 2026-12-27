@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEIC Part 7 シングルパッセージ練習アプリ（全10回）</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header.app-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timer-box {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+    }
+
+    .timer-box.active { display: flex; }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background 0.15s;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.15); }
+
+    .btn-sm {
+      background: rgba(255,255,255,0.18);
+      border: none;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+    .btn-sm:hover { background: rgba(255,255,255,0.28); }
+
+    /* Home View */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.22);
+    }
+
+    .hero-card h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+    }
+
+    .hero-card p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 10px 18px;
+      border-radius: 12px;
+      text-align: center;
+      min-width: 110px;
+    }
+
+    .stat-pill .stat-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .stat-pill .stat-label {
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-bar h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .btn-reset-all {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .btn-reset-all:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .grid-sets {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .set-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .set-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+    }
+
+    .set-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .set-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .set-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .set-doc-type {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .status-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-todo {
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+    .status-done {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .set-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    /* Quiz View */
+    .quiz-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 20px 60px;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-title-group h2 {
+      margin: 0;
+      font-size: 1.18rem;
+    }
+
+    .quiz-title-group .sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .nav-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .btn-outline:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+      .passage-pane {
+        position: static !important;
+        max-height: none !important;
+      }
+    }
+
+    .passage-pane {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 76px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+
+    .passage-instruction {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    /* Document Styles */
+    .doc-box {
+      font-family: Georgia, "Times New Roman", "Hiragino Mincho ProN", serif;
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: #1e293b;
+    }
+
+    .doc-box p { margin: 0 0 14px; }
+    .doc-box p:last-child { margin-bottom: 0; }
+    .doc-box ul { margin: 0 0 14px; padding-left: 22px; }
+    .doc-box li { margin-bottom: 6px; }
+    .doc-box h3 { margin: 0 0 8px; font-size: 1.2rem; line-height: 1.35; }
+    .doc-box h4 { margin: 16px 0 8px; font-size: 1rem; font-family: sans-serif; color: #0f172a; }
+
+    .doc-notice {
+      border: 2px solid #cbd5e1;
+      padding: 20px;
+      border-radius: 8px;
+      background: #fcfdff;
+    }
+    .doc-header-center {
+      text-align: center;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      font-family: sans-serif;
+    }
+    .doc-title-upper {
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: 0.04em;
+    }
+    .doc-subtitle {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .doc-email, .doc-memo {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+    }
+    .memo-banner {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+    .email-headers {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .email-headers span {
+      display: inline-block;
+      width: 70px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .doc-sign { margin-top: 16px; }
+
+    .doc-chat {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.93rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chat-msg {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 10px 14px;
+      border-left: 4px solid #3b82f6;
+    }
+    .chat-alt {
+      background: #eff6ff;
+      border-left-color: #10b981;
+    }
+    .chat-third {
+      background: #fefce8;
+      border-left-color: #f59e0b;
+    }
+    .chat-fourth {
+      background: #faf5ff;
+      border-left-color: #8b5cf6;
+    }
+    .chat-meta {
+      font-size: 0.8rem;
+      color: #475569;
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .doc-job {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.94rem;
+    }
+    .job-header {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .job-badge {
+      display: inline-block;
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .job-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    .doc-web {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.94rem;
+    }
+    .web-bar {
+      background: #e2e8f0;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .web-dots { display: flex; gap: 5px; }
+    .web-dots i {
+      width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; display: inline-block;
+    }
+    .web-url {
+      background: #fff;
+      font-size: 0.78rem;
+      color: #475569;
+      padding: 3px 10px;
+      border-radius: 6px;
+      flex: 1;
+    }
+    .web-body { padding: 18px 20px; }
+    .web-crumb { font-size: 0.78rem; color: #64748b; margin-bottom: 8px; }
+
+    .doc-letter {
+      border: 1px solid #e2e8f0;
+      padding: 22px;
+      border-radius: 8px;
+      background: #fffdf9;
+    }
+    .letterhead {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      font-family: sans-serif;
+      font-size: 0.9rem;
+    }
+    .letter-date, .letter-addr { font-size: 0.92rem; }
+
+    .doc-article .article-head {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .article-byline {
+      font-family: sans-serif;
+      font-size: 0.84rem;
+      color: #64748b;
+      font-style: italic;
+    }
+
+    .marker {
+      display: inline-block;
+      background: #fef08a;
+      color: #854d0e;
+      font-family: sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0 6px;
+      border-radius: 4px;
+    }
+
+    /* Questions Pane */
+    .questions-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .result-banner {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .result-banner.show { display: flex; }
+    .result-score {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .result-msg {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-card.graded-correct { border-left: 5px solid var(--success); }
+    .q-card.graded-wrong { border-left: 5px solid var(--danger); }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 0.98rem;
+      white-space: pre-line;
+    }
+
+    .q-judge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: none;
+    }
+    .q-judge.show { display: inline-block; }
+    .q-judge.ok { background: var(--success-bg); color: var(--success); }
+    .q-judge.ng { background: var(--danger-bg); color: var(--danger); }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.12s;
+      font-size: 0.93rem;
+      background: #fff;
+    }
+
+    .option-label:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .option-label input {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .option-label.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-label.correct-opt {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+      font-weight: 600;
+    }
+
+    .option-label.wrong-opt {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+    }
+
+    .opt-letter {
+      font-weight: 700;
+      min-width: 24px;
+      color: #475569;
+    }
+
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+    .explanation-box.show { display: block; }
+    .explanation-box .ans-tag {
+      font-weight: 700;
+      color: var(--success);
+      margin-bottom: 4px;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+      flex: 1;
+      min-width: 180px;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f1f5f9; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand" id="brandHomeBtn" title="ホームに戻る">
+      <span>TOEIC Part 7 練習アプリ</span>
+      <span class="brand-badge">Single Passage</span>
+    </div>
+    <div class="header-actions">
+      <div class="timer-box" id="timerBox">
+        <span id="timerDisplay">00:00</span>
+        <button class="btn-sm" id="timerToggleBtn">一時停止</button>
+        <button class="btn-sm" id="timerResetBtn">リセット</button>
+      </div>
+      <button class="btn-ghost hidden" id="headerHomeBtn">ホームへ戻る</button>
+    </div>
+  </header>
+
+  <!-- HOME VIEW -->
+  <main id="homeView" class="container">
+    <section class="hero-card">
+      <div>
+        <h1>Part 7 シングルパッセージ演習（全10回）</h1>
+        <p>約200語のお知らせから約490語の特集記事まで、本番形式の全37問を収録しています。</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill">
+          <div class="stat-val" id="statCompleted">0 / 10</div>
+          <div class="stat-label">完了セット</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-val" id="statAccuracy">--%</div>
+          <div class="stat-label">累計正答率</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-bar">
+      <h2>演習回を選択（第1回〜第10回）</h2>
+      <button class="btn-reset-all" id="resetAllBtn">全記録をリセット</button>
+    </div>
+
+    <div class="grid-sets" id="setsGrid"></div>
+  </main>
+
+  <!-- QUIZ VIEW -->
+  <main id="quizView" class="quiz-container hidden">
+    <div class="quiz-topbar">
+      <div class="quiz-title-group">
+        <h2 id="quizTitle"></h2>
+        <div class="sub" id="quizSub"></div>
+      </div>
+      <div class="nav-btns">
+        <button class="btn-outline" id="prevSetBtn">← 前の回</button>
+        <button class="btn-outline" id="nextSetBtn">次の回 →</button>
+      </div>
+    </div>
+
+    <div class="quiz-layout">
+      <section class="passage-pane">
+        <div class="passage-instruction" id="passageInstruction"></div>
+        <div id="passageContent"></div>
+      </section>
+
+      <section class="questions-pane">
+        <div class="result-banner" id="resultBanner">
+          <div>
+            <div class="result-score" id="resultScore"></div>
+            <div class="result-msg" id="resultMsg"></div>
+          </div>
+          <button class="btn-outline" id="retryBtnTop">この回をやり直す</button>
+        </div>
+
+        <div id="questionsList"></div>
+
+        <div class="action-bar">
+          <button class="btn-primary" id="gradeBtn">採点する</button>
+          <button class="btn-secondary" id="retryBtn">回答をクリア</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const SETS = [{"id": 1, "title": "第1回：お知らせ", "docType": "Notice", "wordCount": "約200語", "range": "Questions 1–3", "instruction": "Questions 1–3 refer to the following notice.", "passageHtml": "\n      <div class=\"doc-box doc-notice\">\n        <div class=\"doc-header-center\">\n          <div class=\"doc-title-upper\">NOTICE TO ALL TENANTS: WESTGATE BUSINESS CENTER</div>\n          <div class=\"doc-subtitle\">Subject: Fitness Room Upgrades and Temporary Closure</div>\n        </div>\n        <p>Please be advised that the tenants-only fitness room on the second floor will be closed from <strong>Monday, March 9, through Wednesday, March 11</strong>, for scheduled equipment upgrades and deep cleaning. During this three-day period, our maintenance vendor will install four new stationary bicycles, replace the rubber flooring in the free-weight area, and service all existing treadmills.</p>\n        <p>The fitness room will reopen at <strong>6:00 A.M. on Thursday, March 12</strong>. When returning, please note that our locker policy has been updated. All lockers are now designated for day use only. Any personal belongings left inside overnight will be removed by building security at 11:00 P.M. and stored at the front desk for up to fourteen days.</p>\n        <p>Tenants who wish to continue exercising during the closure may obtain a complimentary three-day guest pass for <strong>Summit Athletic Club</strong>, located two blocks south on Cedar Street. Passes are available at the management office in Suite 105 between 8:30 A.M. and 5:00 P.M. Please bring your building access card to verify your tenancy.</p>\n        <p>We apologize for any inconvenience and appreciate your cooperation.</p>\n      </div>\n    ", "questions": [{"num": 1, "text": "What is the main purpose of the notice?", "options": ["To announce a new monthly fee for the fitness room", "To inform tenants about a temporary facility closure", "To recruit volunteers to help clean the building", "To advertise a permanent discount at a local gym"], "answer": 1, "explanation": "設備更新と清掃のため、3月9日〜11日の3日間フィットネスルームを一時閉鎖することをテナントに知らせる案内です。"}, {"num": 2, "text": "What has changed regarding the lockers?", "options": ["Tenants must now rent them on a monthly basis.", "They have been moved to the first-floor lobby.", "Items can no longer be left in them overnight.", "A building access card is required to unlock them."], "answer": 2, "explanation": "<em>day use only</em>（当日利用のみ）となり、一晩置かれた私物（<em>left inside overnight</em>）は午後11時に撤去されると記載されています。"}, {"num": 3, "text": "How can tenants get a pass to Summit Athletic Club?", "options": ["By showing their access card at the management office", "By registering on the Summit Athletic Club Web site", "By calling building security before 11:00 P.M.", "By visiting the fitness room on Thursday morning"], "answer": 0, "explanation": "Suite 105の管理事務所で、入居確認のため入館証（<em>building access card</em>）を提示すると3日間の無料パスを受け取れます。"}]}, {"id": 2, "title": "第2回：テキストメッセージ", "docType": "Text Message Chain", "wordCount": "約230語", "range": "Questions 4–6", "instruction": "Questions 4–6 refer to the following text message chain.", "passageHtml": "\n      <div class=\"doc-box doc-chat\">\n        <div class=\"chat-msg\">\n          <div class=\"chat-meta\"><strong>Maya Lin</strong> <span>10:14 A.M.</span></div>\n          <div class=\"chat-bubble\">Hi Carlos, have the floral centerpieces arrived at the Grand Ballroom yet? The catering crew is almost done setting the tables.</div>\n        </div>\n        <div class=\"chat-msg chat-alt\">\n          <div class=\"chat-meta\"><strong>Carlos Vega</strong> <span>10:16 A.M.</span></div>\n          <div class=\"chat-bubble\">Not yet. I just called Bloom &amp; Stem, and the driver got stuck in highway traffic near Exit 14. He estimates he'll pull up to the loading dock around 10:45.</div>\n        </div>\n        <div class=\"chat-msg\">\n          <div class=\"chat-meta\"><strong>Maya Lin</strong> <span>10:17 A.M.</span></div>\n          <div class=\"chat-bubble\">That's cutting it a bit close since the luncheon doors open at noon, but we can manage. Do you have enough staff to unload the van quickly once he gets here?</div>\n        </div>\n        <div class=\"chat-msg chat-alt\">\n          <div class=\"chat-meta\"><strong>Carlos Vega</strong> <span>10:19 A.M.</span></div>\n          <div class=\"chat-bubble\">Actually, two of my assistants were pulled away to help set up the audiovisual equipment in the main auditorium. Could you spare anyone from the registration desk for twenty minutes?</div>\n        </div>\n        <div class=\"chat-msg\">\n          <div class=\"chat-meta\"><strong>Maya Lin</strong> <span>10:21 A.M.</span></div>\n          <div class=\"chat-bubble\">Sure thing. Devon and Priya just finished organizing the name badges, so I'll send them down to the loading dock at 10:40.</div>\n        </div>\n        <div class=\"chat-msg chat-alt\">\n          <div class=\"chat-meta\"><strong>Carlos Vega</strong> <span>10:22 A.M.</span></div>\n          <div class=\"chat-bubble\">Lifesaver! One more thing—did the client ever confirm whether they want the printed programs placed on each chair or stacked by the entrance?</div>\n        </div>\n        <div class=\"chat-msg\">\n          <div class=\"chat-meta\"><strong>Maya Lin</strong> <span>10:24 A.M.</span></div>\n          <div class=\"chat-bubble\">They emailed me an hour ago. They want them on the chairs, right beside the welcome folders.</div>\n        </div>\n        <div class=\"chat-msg chat-alt\">\n          <div class=\"chat-meta\"><strong>Carlos Vega</strong> <span>10:25 A.M.</span></div>\n          <div class=\"chat-bubble\">Got it. I'll make sure that's done before the flowers arrive.</div>\n        </div>\n      </div>\n    ", "questions": [{"num": 4, "text": "Why is the delivery from Bloom & Stem delayed?", "options": ["The floral shop received the wrong address.", "The delivery vehicle is caught in traffic.", "The centerpieces were damaged during loading.", "The hotel loading dock is currently occupied."], "answer": 1, "explanation": "10:16のメッセージに <em>the driver got stuck in highway traffic</em>（高速道路の渋滞にはまった）とあります。"}, {"num": 5, "text": "At 10:21 A.M., what does Ms. Lin mean when she writes, \"Sure thing\"?", "options": ["She is certain the flowers will arrive before noon.", "She agrees to send two staff members to help Mr. Vega.", "She confirms that the name badges are ready for guests.", "She believes the audiovisual setup is already finished."], "answer": 1, "explanation": "直前の <em>Could you spare anyone...</em>（誰か手を貸せるか）という依頼への快諾で、続けてDevonとPriyaの2人を向かわせると述べています。"}, {"num": 6, "text": "What will Mr. Vega likely do next?", "options": ["Meet Devon and Priya at the registration desk", "Call the client to ask about the welcome folders", "Place printed programs on the ballroom chairs", "Help set up equipment in the main auditorium"], "answer": 2, "explanation": "10:25に <em>I'll make sure that's done before the flowers arrive.</em> とあり、直前で確認した「印刷されたプログラムを椅子に置く作業」を行う予定です。"}]}, {"id": 3, "title": "第3回：Eメール", "docType": "E-mail", "wordCount": "約260語", "range": "Questions 7–9", "instruction": "Questions 7–9 refer to the following e-mail.", "passageHtml": "\n      <div class=\"doc-box doc-email\">\n        <div class=\"email-headers\">\n          <div><span>To:</span> All Sales Representatives</div>\n          <div><span>From:</span> Kenneth Okafor, Regional Sales Director</div>\n          <div><span>Date:</span> April 2</div>\n          <div><span>Subject:</span> Update on Midwest Manufacturing Expo</div>\n        </div>\n        <p>Dear Team,</p>\n        <p>I am writing to share an important update regarding our participation in the Midwest Manufacturing Expo, originally scheduled to take place in Cleveland from May 18 to May 20. Yesterday afternoon, the event organizers notified all exhibitors that the convention center is undergoing emergency roof repairs following last week's severe storm. As a result, the expo has been postponed by three weeks and will now be held from <strong>June 8 to June 10</strong> at the same venue.</p>\n        <p>Because our booth deposit and equipment rental contracts automatically transfer to the new dates, we will not incur any cancellation penalties. However, everyone who has already booked flights or hotel rooms through our corporate travel portal will need to adjust their reservations by <strong>Friday, April 10</strong>. Our travel coordinator, Nadia Chen, has confirmed that both the airline and our partner hotel have agreed to waive all rebooking fees for expo attendees.</p>\n        <p>On the positive side, the delay gives our engineering team extra time to finalize the prototype of our Series-9 industrial sensor. We originally planned to show only a digital video demonstration at the booth, but we now expect to have two working units ready for live testing by prospective clients.</p>\n        <p>Please review your June calendars and let me know by Monday if the rescheduled dates create any conflicts with your existing client visits. Thank you for your flexibility.</p>\n        <p class=\"doc-sign\">Best regards,<br>Kenneth Okafor</p>\n      </div>\n    ", "questions": [{"num": 7, "text": "Why was the Midwest Manufacturing Expo postponed?", "options": ["Several major exhibitors withdrew from the event.", "The venue requires urgent structural repairs.", "The organizers changed the event to a larger city.", "Key product prototypes were not completed on time."], "answer": 1, "explanation": "暴風雨の影響で、会場のコンベンションセンターが緊急の屋根修理（<em>emergency roof repairs</em>）を行うため延期されました。"}, {"num": 8, "text": "What are sales representatives asked to do by April 10?", "options": ["Submit their booth equipment requests", "Pay a rebooking fee to the partner hotel", "Update their travel and lodging arrangements", "Watch a digital demonstration of the Series-9 sensor"], "answer": 2, "explanation": "4月10日（金）までに、予約済みの航空券やホテルの予約を変更する（<em>adjust their reservations</em>）よう求められています。"}, {"num": 9, "text": "What is mentioned as a benefit of the schedule change?", "options": ["The company can display functional prototypes at the expo.", "More prospective clients have registered to attend.", "The booth rental contract will cost less than expected.", "Engineers will no longer need to travel to Cleveland."], "answer": 0, "explanation": "<em>On the positive side...</em> 以降に、動画だけでなく実働する試作品2台（<em>two working units</em>）を展示して見込み客に試してもらえる見込みだと述べられています。"}]}, {"id": 4, "title": "第4回：求人広告", "docType": "Job Advertisement", "wordCount": "約290語", "range": "Questions 10–13", "instruction": "Questions 10–13 refer to the following job advertisement.", "passageHtml": "\n      <div class=\"doc-box doc-job\">\n        <div class=\"job-header\">\n          <div class=\"job-badge\">NOW HIRING</div>\n          <h3>Marketing Coordinator (Full-Time)</h3>\n          <div class=\"job-meta\">\n            <span><strong>Company:</strong> Solara Outdoor Gear</span>\n            <span><strong>Location:</strong> Denver, Colorado (Hybrid — 3 days in office, 2 days remote)</span>\n          </div>\n        </div>\n        <p>Solara Outdoor Gear, a fast-growing designer of lightweight camping and hiking equipment, is seeking an organized and creative Marketing Coordinator to join our brand team. Reporting directly to the Senior Marketing Manager, you will play a key role in launching seasonal product lines and engaging our community of outdoor enthusiasts across North America.</p>\n        <h4>Key Responsibilities:</h4>\n        <ul>\n          <li>Coordinate promotional campaigns across social media, e-mail newsletters, and retail partner displays.</li>\n          <li>Collaborate with freelance photographers and graphic designers to produce seasonal product catalogs.</li>\n          <li>Track campaign metrics using analytics tools and prepare monthly performance summaries for leadership.</li>\n          <li>Assist with logistics for regional outdoor trade shows and community trail-cleanup events (approximately 10% travel required).</li>\n        </ul>\n        <h4>Qualifications:</h4>\n        <ul>\n          <li>Bachelor's degree in marketing, communications, or a related field.</li>\n          <li>At least two years of experience in digital marketing, brand coordination, or retail advertising.</li>\n          <li>Proficiency in spreadsheet software and content management systems; familiarity with photo-editing software is a plus.</li>\n          <li>Strong written communication skills and the ability to manage multiple deadlines simultaneously.</li>\n        </ul>\n        <h4>What We Offer:</h4>\n        <p>We provide a competitive annual salary ($58,000–$65,000 depending on experience), comprehensive health and dental insurance, three weeks of paid vacation, and a generous employee discount on all Solara gear. Additionally, employees receive an annual $500 wellness stipend that can be used toward gym memberships or national park passes.</p>\n        <h4>How to Apply:</h4>\n        <p>Submit your résumé, a brief cover letter, and two writing samples (such as blog posts or press releases) via our careers page at <strong>www.solaraoutdoor.com/careers</strong> by <strong>August 21</strong>. Please do not send applications by e-mail.</p>\n      </div>\n    ", "questions": [{"num": 10, "text": "What kind of company is Solara Outdoor Gear?", "options": ["A regional travel agency", "A maker of camping and hiking products", "A commercial photography studio", "A national park management organization"], "answer": 1, "explanation": "冒頭に <em>designer of lightweight camping and hiking equipment</em>（軽量なキャンプ・ハイキング用品の設計会社）と明記されています。"}, {"num": 11, "text": "Which of the following is listed as a preferred, rather than required, qualification?", "options": ["A bachelor's degree in a related field", "Two years of relevant marketing experience", "Knowledge of photo-editing software", "Strong written communication skills"], "answer": 2, "explanation": "応募資格に <em>familiarity with photo-editing software is a plus</em>（写真編集ソフトの知識があれば尚可＝preferred）と記載されています。"}, {"num": 12, "text": "What is NOT mentioned as a benefit offered by the company?", "options": ["Paid vacation time", "Discounts on company products", "Tuition reimbursement for courses", "An annual allowance for wellness activities"], "answer": 2, "explanation": "有給休暇・社員割引・年500ドルのウェルネス手当は記載されていますが、学費補助（<em>Tuition reimbursement</em>）については言及されていません。"}, {"num": 13, "text": "What must applicants include with their online application?", "options": ["Two examples of their written work", "A list of three professional references", "A portfolio of outdoor photography", "A sample monthly analytics report"], "answer": 0, "explanation": "応募方法に <em>two writing samples</em>（ブログ記事やプレスリリースなどの執筆サンプル2点）を提出する必要があるとあります。"}]}, {"id": 5, "title": "第5回：Webページ", "docType": "Web Page", "wordCount": "約320語", "range": "Questions 14–17", "instruction": "Questions 14–17 refer to the following Web page.", "passageHtml": "\n      <div class=\"doc-box doc-web\">\n        <div class=\"web-bar\">\n          <span class=\"web-dots\"><i></i><i></i><i></i></span>\n          <span class=\"web-url\">www.clearvoiceaudio.com/products/pro-s3</span>\n        </div>\n        <div class=\"web-body\">\n          <div class=\"web-crumb\">Home &gt; Audio Devices &gt; Conference Solutions &gt; ClearVoice Pro S3</div>\n          <h3>ClearVoice Pro S3 — Portable Conference Speakerphone</h3>\n          <p>Designed for hybrid teams that meet anywhere, the <strong>ClearVoice Pro S3</strong> turns any small meeting room, hotel desk, or home office into a crisp audio studio. Featuring an array of six omnidirectional microphones, the S3 captures voices evenly within a 360-degree radius up to 4 meters away. Its built-in adaptive noise reduction automatically filters out keyboard typing, air conditioning hum, and street traffic so every participant sounds clear and natural.</p>\n          <h4>Seamless Connectivity &amp; All-Day Power</h4>\n          <p>Connect effortlessly to your laptop, tablet, or smartphone via Bluetooth 5.3 or the included USB-C cable. For teams using office desks without built-in Bluetooth, a compact USB wireless dongle stores neatly inside the base of the device. A single full charge delivers up to <strong>18 hours of continuous talk time</strong>, and a quick 15-minute USB-C boost provides an additional 3 hours of operation. Even better, the S3 doubles as a backup power bank, allowing you to top up your smartphone battery during long travel days.</p>\n          <h4>Technical Specifications</h4>\n          <ul>\n            <li><strong>Dimensions:</strong> 128 mm diameter × 34 mm height | <strong>Weight:</strong> 310 grams</li>\n            <li><strong>Compatibility:</strong> Certified for all major video-conferencing platforms (Windows, macOS, iOS, Android)</li>\n            <li><strong>Daisy-Chain Mode:</strong> Pair two S3 units wirelessly to expand coverage for rooms holding up to 16 people (single unit supports up to 8 people).</li>\n          </ul>\n          <h4>Pricing &amp; Warranty</h4>\n          <p><strong>Retail Price:</strong> $169.00 (includes padded travel pouch, 1.2 m USB-C cable, and wireless dongle)<br>\n          <strong>Corporate Bulk Orders:</strong> Orders of 10 or more units qualify for a 15% discount and complimentary laser engraving of your company logo.<br>\n          Every ClearVoice Pro S3 is backed by a <strong>two-year limited warranty</strong> and free firmware updates through our desktop companion app.</p>\n        </div>\n      </div>\n    ", "questions": [{"num": 14, "text": "What feature helps the ClearVoice Pro S3 reduce background noise?", "options": ["A padded travel pouch", "Adaptive noise reduction technology", "A desktop companion application", "A 1.2-meter USB-C cable"], "answer": 1, "explanation": "第1段落に <em>built-in adaptive noise reduction automatically filters out...</em>（内蔵の適応型ノイズリダクションが環境音を自動除去）と記載されています。"}, {"num": 15, "text": "What is indicated about the device's battery?", "options": ["It must be replaced every two years.", "It takes three hours to reach a full charge.", "It can be used to charge a mobile phone.", "It lasts up to 16 hours on a single charge."], "answer": 2, "explanation": "第2段落末尾に <em>doubles as a backup power bank, allowing you to top up your smartphone battery</em>（スマホを充電できるモバイルバッテリーとしても使える）とあります。"}, {"num": 16, "text": "How can users support a meeting with 14 participants?", "options": ["By connecting the speakerphone via USB-C instead of Bluetooth", "By linking two ClearVoice Pro S3 units together", "By downloading an upgraded firmware package", "By placing the wireless dongle at the center of the table"], "answer": 1, "explanation": "仕様欄の <em>Daisy-Chain Mode</em> に、2台をワイヤレス接続すれば最大16名まで対応可能とあります（1台は最大8名）。"}, {"num": 17, "text": "What is included with orders of at least ten units?", "options": ["Free express overnight shipping", "An extended five-year warranty", "Custom logo engraving at no extra cost", "Extra replacement batteries for each unit"], "answer": 2, "explanation": "法人まとめ買い（10台以上）は15%割引と無料の企業ロゴレーザー刻印（<em>complimentary laser engraving</em>）が付きます。"}]}, {"id": 6, "title": "第6回：社内メモ", "docType": "Memorandum", "wordCount": "約350語", "range": "Questions 18–21", "instruction": "Questions 18–21 refer to the following memorandum.", "passageHtml": "\n      <div class=\"doc-box doc-memo\">\n        <div class=\"memo-banner\">MEMORANDUM</div>\n        <div class=\"email-headers\">\n          <div><span>To:</span> All Northbridge Financial Employees</div>\n          <div><span>From:</span> Human Resources Department</div>\n          <div><span>Date:</span> January 15</div>\n          <div><span>Subject:</span> Updated Hybrid Work Policy Effective March 1</div>\n        </div>\n        <p>Over the past two years, our flexible work arrangement has helped employees achieve a healthier work-life balance while maintaining strong productivity across all divisions. Following an extensive review of our annual employee engagement survey and feedback from department managers, we are introducing several refinements to our Hybrid Work Policy, effective <strong>March 1</strong>.</p>\n        <p>Under the updated guidelines, all full-time employees will continue to work in the office a minimum of two days per week. <span class=\"marker\">— [1] —</span>. However, rather than leaving in-office days entirely up to individual preference, each department will designate <strong>one shared \"anchor day\"</strong> per week when all team members are expected to be on-site together. Department heads will announce their respective anchor days by February 5 so you have ample time to adjust commuting or childcare arrangements. <span class=\"marker\">— [2] —</span>.</p>\n        <p>In addition, we are launching a new <strong>\"Work from Anywhere\" benefit</strong>. Eligible employees who have completed at least six months with Northbridge Financial may work remotely from any domestic or international location for up to two weeks per calendar year, provided they remain available during core business hours (10:00 A.M. to 3:00 P.M. EST). <span class=\"marker\">— [3] —</span>. Requests must be submitted through the HR portal at least 30 days in advance and approved by your direct supervisor to ensure compliance with data security and regional tax regulations.</p>\n        <p>Finally, to support comfortable home workspaces, the company is increasing the annual home-office equipment allowance from $300 to <strong>$450</strong>. Eligible purchases include ergonomic chairs, external monitors, lighting, and noise-canceling headphones. Receipts must be uploaded to the expense system within 60 days of purchase. <span class=\"marker\">— [4] —</span>.</p>\n        <p>We will host two live Q&amp;A webinars on <strong>January 28</strong> (11:00 A.M.) and <strong>January 30</strong> (2:00 P.M.) to walk through these updates. A detailed FAQ document is already posted on the company intranet.</p>\n      </div>\n    ", "questions": [{"num": 18, "text": "What is the main change regarding weekly in-office schedules?", "options": ["Employees must now come into the office four days a week.", "Teams will have one common day when everyone works on-site.", "Department heads will work remotely every Friday.", "Part-time staff are no longer permitted to work from home."], "answer": 1, "explanation": "週2日の出社は維持しつつ、部署ごとに全員が揃って出社する「アンカーデー」を1日設定する（<em>one shared \"anchor day\"</em>）のが主な変更点です。"}, {"num": 19, "text": "What is a requirement for using the \"Work from Anywhere\" benefit?", "options": ["Being employed at the company for at least half a year", "Working exclusively within the same time zone as headquarters", "Purchasing company-approved travel insurance", "Submitting a request at least 60 days prior to departure"], "answer": 0, "explanation": "<em>completed at least six months with Northbridge Financial</em>（勤続6か月以上）が条件です。なお申請は30日前まで（60日前ではない）です。"}, {"num": 20, "text": "What can be inferred about the previous home-office allowance?", "options": ["It did not cover ergonomic office furniture.", "It was lower than the new $450 annual limit.", "It was only available to senior managers.", "It did not require employees to submit receipts."], "answer": 1, "explanation": "<em>increasing the annual home-office equipment allowance from $300 to $450</em> とあり、以前の年間上限は300ドルで今回より低かったことがわかります。"}, {"num": 21, "text": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"Your second required office day may still be chosen flexibly according to your personal schedule.\"", "options": ["[1]", "[2]", "[3]", "[4]"], "answer": 1, "explanation": "週2日の出社のうち、1日目を部署共通の「アンカーデー」とする説明が終わった直後の <strong>[2]</strong> に入れると、「残る2日目の出社日はこれまで通り自由に選べる」と自然につながります。"}]}, {"id": 7, "title": "第7回：ビジネスレター", "docType": "Letter", "wordCount": "約380語", "range": "Questions 22–25", "instruction": "Questions 22–25 refer to the following letter.", "passageHtml": "\n      <div class=\"doc-box doc-letter\">\n        <div class=\"letterhead\">\n          <strong>Veridian Packaging Solutions</strong><br>\n          890 Industrial Parkway, Portland, OR 97217\n        </div>\n        <p class=\"letter-date\">September 18</p>\n        <p class=\"letter-addr\">Ms. Teresa Morales<br>\n        Procurement Manager<br>\n        Cascade Organic Roasters<br>\n        214 Riverfront Drive<br>\n        Tacoma, WA 98402</p>\n        <p>Dear Ms. Morales,</p>\n        <p>Thank you for your continued partnership with Veridian Packaging Solutions over the past five years. Supplying compostable coffee bags and shipping cartons for Cascade Organic Roasters has been a privilege, and we remain committed to delivering both reliable lead times and environmentally responsible materials.</p>\n        <p>I am writing to provide advance notice of an upcoming price adjustment that will take effect on <strong>November 1</strong>. Over the past twelve months, the global cost of plant-based barrier films and recycled kraft pulp has risen by more than 14 percent, alongside higher regional freight rates. Although we have absorbed these increases throughout the current year by streamlining our manufacturing lines and renegotiating carrier contracts, we can no longer fully offset them without compromising the quality of our packaging.</p>\n        <p>Accordingly, prices across our compostable pouch series will increase by <strong>6 percent</strong>, while standard corrugated shipping boxes will rise by <strong>4 percent</strong>. Please note that all purchase orders submitted and confirmed on or before <strong>October 31</strong> will be honored at your current contract rates, even if scheduled for delivery in November or December.</p>\n        <p>To help minimize the impact on your annual packaging budget, we would like to offer Cascade Organic Roasters two cost-saving options. First, if you choose to lock in a twelve-month volume commitment by October 25, we can cap your pouch price increase at 3.5 percent for the entire upcoming year. Second, we recently introduced a lighter-weight kraft mailer that reduces shipping weight by 12 percent while maintaining the same tear resistance; I have enclosed sample pouches and a specification sheet for your team to evaluate.</p>\n        <p>Your dedicated account manager, Owen Gallagher, will call you early next week to review your projected fourth-quarter order volumes and answer any questions. In the meantime, please feel free to reach me directly at (503) 555-0194 or by e-mail at h.tanaka@veridianpack.com.</p>\n        <p class=\"doc-sign\">Sincerely,<br>Hiroshi Tanaka<br>Vice President of Client Services</p>\n      </div>\n    ", "questions": [{"num": 22, "text": "Why did Mr. Tanaka write the letter?", "options": ["To announce the closure of a Portland manufacturing plant", "To inform a client of an upcoming increase in product prices", "To apologize for a delayed shipment of coffee bags", "To introduce a new account manager for Tacoma clients"], "answer": 1, "explanation": "第2段落に <em>provide advance notice of an upcoming price adjustment</em>（11月1日からの価格改定＝値上げの事前通知）とあります。"}, {"num": 23, "text": "According to the letter, how can Cascade Organic Roasters still pay current prices for a December delivery?", "options": ["By switching exclusively to corrugated shipping boxes", "By picking up the order directly from the Portland warehouse", "By placing and confirming the order before November 1", "By paying the full invoice amount in advance"], "answer": 2, "explanation": "第3段落に、10月31日までに発注・確定された注文（<em>on or before October 31</em>）は11月・12月納品でも現行契約価格が適用されると明記されています。"}, {"num": 24, "text": "What is enclosed with the letter?", "options": ["A revised twelve-month contract for Ms. Morales to sign", "An invoice for third-quarter shipping cartons", "Product samples and technical details of a new mailer", "A report on global recycled pulp prices"], "answer": 2, "explanation": "第4段落末尾に <em>enclosed sample pouches and a specification sheet</em>（新しい軽量メーラーのサンプル袋と仕様書を同封）とあります。"}, {"num": 25, "text": "What does Mr. Tanaka say Owen Gallagher will do next week?", "options": ["Visit Cascade Organic Roasters' facility in Tacoma", "Contact Ms. Morales to discuss upcoming order quantities", "Negotiate lower freight rates with regional carriers", "Send a refund for overcharged barrier films"], "answer": 1, "explanation": "最終段落に、来週初めに電話をして第4四半期の予想注文量を確認する（<em>review your projected fourth-quarter order volumes</em>）とあります。"}]}, {"id": 8, "title": "第8回：オンラインチャット", "docType": "Online Chat Discussion", "wordCount": "約420語", "range": "Questions 26–29", "instruction": "Questions 26–29 refer to the following online chat discussion.", "passageHtml": "\n      <div class=\"doc-box doc-chat\">\n        <div class=\"chat-msg\">\n          <div class=\"chat-meta\"><strong>Elena Novak</strong> <span>2:02 P.M.</span></div>\n          <div class=\"chat-bubble\">Hi everyone, thanks for jumping in. We're 48 hours away from launching version 3.0 of the FinTrack mobile app, so let's do a quick readiness check across engineering, QA, and support. Sam, how is the final bug list looking?</div>\n        </div>\n        <div class=\"chat-msg chat-alt\">\n          <div class=\"chat-meta\"><strong>Samir Patel</strong> <span>2:03 P.M.</span></div>\n          <div class=\"chat-bubble\">Mostly green! QA cleared 19 of the 20 issues from Tuesday's sprint. The only remaining item is a display glitch on older Android screens where the \"Export CSV\" button overlaps the footer menu in landscape mode.</div>\n        </div>\n        <div class=\"chat-msg\">\n          <div class=\"chat-meta\"><strong>Elena Novak</strong> <span>2:04 P.M.</span></div>\n          <div class=\"chat-bubble\">How severe is that? Does it prevent users from actually tapping the button?</div>\n        </div>\n        <div class=\"chat-msg chat-alt\">\n          <div class=\"chat-meta\"><strong>Samir Patel</strong> <span>2:05 P.M.</span></div>\n          <div class=\"chat-bubble\">Unfortunately, yes—on devices with screens smaller than 5.5 inches, the bottom half of the button isn't responsive. If we push a quick CSS fix tonight, QA can retest it first thing tomorrow morning.</div>\n        </div>\n        <div class=\"chat-msg chat-third\">\n          <div class=\"chat-meta\"><strong>Chloe Brooks</strong> <span>2:06 P.M.</span></div>\n          <div class=\"chat-bubble\">Wait—if we modify the build tonight, won't that reset our review queue with the app store? Sometimes a resubmission takes up to 36 hours to clear.</div>\n        </div>\n        <div class=\"chat-msg chat-alt\">\n          <div class=\"chat-meta\"><strong>Samir Patel</strong> <span>2:07 P.M.</span></div>\n          <div class=\"chat-bubble\">Good catch, Chloe. That could easily push our Friday 9:00 A.M. launch into Saturday afternoon.</div>\n        </div>\n        <div class=\"chat-msg chat-fourth\">\n          <div class=\"chat-meta\"><strong>Marcus Reid</strong> <span>2:08 P.M.</span></div>\n          <div class=\"chat-bubble\">From a customer support perspective, launching on a Saturday is a nightmare because we run on a skeleton crew over the weekend. How many of our active Android users actually use devices under 5.5 inches?</div>\n        </div>\n        <div class=\"chat-msg chat-alt\">\n          <div class=\"chat-meta\"><strong>Samir Patel</strong> <span>2:10 P.M.</span></div>\n          <div class=\"chat-bubble\">Let me check the telemetry dashboard... Looks like just 1.8% of active users, and fewer than a quarter of those ever rotate the app into landscape mode.</div>\n        </div>\n        <div class=\"chat-msg\">\n          <div class=\"chat-meta\"><strong>Elena Novak</strong> <span>2:11 P.M.</span></div>\n          <div class=\"chat-bubble\">Okay, that puts things in perspective. Here's what I propose: we keep the current approved build for Friday's launch so we hit our marketing deadline, and we bundle the landscape fix into a minor 3.0.1 patch next Tuesday. Marcus, can your team add a quick note to the help center explaining that users can export CSVs normally in portrait mode?</div>\n        </div>\n        <div class=\"chat-msg chat-fourth\">\n          <div class=\"chat-meta\"><strong>Marcus Reid</strong> <span>2:13 P.M.</span></div>\n          <div class=\"chat-bubble\">Already drafting it. I'll also brief the support agents tomorrow so they know how to respond if any tickets come in.</div>\n        </div>\n        <div class=\"chat-msg chat-third\">\n          <div class=\"chat-meta\"><strong>Chloe Brooks</strong> <span>2:14 P.M.</span></div>\n          <div class=\"chat-bubble\">Sounds solid. On the marketing side, the launch e-mail and in-app banner are queued for Friday at 9:15 A.M. I'll hold off on highlighting the landscape layout features until next week's patch goes live.</div>\n        </div>\n        <div class=\"chat-msg\">\n          <div class=\"chat-meta\"><strong>Elena Novak</strong> <span>2:15 P.M.</span></div>\n          <div class=\"chat-bubble\">Perfect. Thanks, team—let's sync briefly at 4:00 P.M. tomorrow for the final go-ahead.</div>\n        </div>\n      </div>\n    ", "questions": [{"num": 26, "text": "What problem does Mr. Patel report at the beginning of the discussion?", "options": ["The CSV export feature crashes on all Android phones.", "A button is partially blocked on certain small-screen devices.", "Nineteen bugs from Tuesday's sprint remain unresolved.", "The telemetry dashboard is failing to load user statistics."], "answer": 1, "explanation": "5.5インチ未満の古いAndroid端末で横向き表示にした際、「Export CSV」ボタンがフッターメニューと重なり、下半分が反応しない問題を報告しています。"}, {"num": 27, "text": "Why does Mr. Reid oppose launching the app on Saturday?", "options": ["Most customers do not download updates on weekends.", "The marketing e-mail cannot be rescheduled.", "Fewer customer support staff are on duty over the weekend.", "The app store does not process submissions on Saturdays."], "answer": 2, "explanation": "2:08に <em>we run on a skeleton crew over the weekend</em>（週末は最小限の人員でサポートを回している）と述べています。"}, {"num": 28, "text": "At 2:11 P.M., what does Ms. Novak mean when she writes, \"that puts things in perspective\"?", "options": ["The user data helps her see that the bug's impact is very small.", "She realizes the display glitch affects too many users to ignore.", "She agrees that the telemetry dashboard needs to be redesigned.", "She thinks the app store review process takes too long."], "answer": 0, "explanation": "該当ユーザーは全体の1.8%、さらに横向きで使うのはその4分の1未満というデータを見て、影響がごく小さいと客観的に判断し、予定通りのリリースを決めています。"}, {"num": 29, "text": "What does Ms. Brooks decide to do regarding the launch campaign?", "options": ["Postpone the launch e-mail until next Tuesday", "Cancel the in-app banner for Android users", "Wait to promote the landscape layout features until after the patch", "Write a help-center guide about exporting CSV files"], "answer": 2, "explanation": "2:14に <em>hold off on highlighting the landscape layout features until next week's patch goes live</em>（来週のパッチ公開まで横向きレイアウト機能の訴求を控える）と述べています。"}]}, {"id": 9, "title": "第9回：ニュース記事", "docType": "Article", "wordCount": "約450語", "range": "Questions 30–33", "instruction": "Questions 30–33 refer to the following article.", "passageHtml": "\n      <div class=\"doc-box doc-article\">\n        <div class=\"article-head\">\n          <h3>Riverdale Commuter Rail Modernization Nears Completion</h3>\n          <div class=\"article-byline\">By Hannah Lindholm | October 14</div>\n        </div>\n        <p><strong>RIVERDALE</strong> — After nearly three years of track upgrades and station renovations, the Riverdale Transit Authority (RTA) announced on Wednesday that its $210 million commuter rail modernization project is on track to finish two months ahead of schedule. Starting December 1, passengers traveling along the 42-kilometer Blue Line between downtown Riverdale and the suburban hub of Oakridge will benefit from faster electric trains, upgraded signaling equipment, and newly accessible station platforms.</p>\n        <p>Originally constructed in the late 1970s, the Blue Line had struggled for years with aging diesel locomotives and frequent weather-related signal failures. <span class=\"marker\">— [1] —</span>. Under the modernized system, peak-hour trains will run every ten minutes instead of every twenty, cutting the average end-to-end journey time from 54 minutes down to 36 minutes. Each new six-car train also features expanded bicycle racks, real-time arrival displays, and onboard wireless internet.</p>\n        <p>RTA Executive Director Victor Alvarez credited the accelerated timeline to a revised construction approach adopted in the second year of the project. \"Rather than shutting down individual track segments for short overnight windows, we coordinated with municipal leaders to close the corridor for six consecutive weekends last spring,\" Mr. Alvarez explained. <span class=\"marker\">— [2] —</span>. \"That strategy allowed crews to install overhead power lines and lay continuous welded rail far more efficiently, while saving taxpayers roughly $11 million in overtime labor costs.\"</p>\n        <p>Local business associations along the rail corridor are already anticipating a surge in foot traffic. In Oakridge, where a new 450-space park-and-ride garage opened adjacent to the renovated station last month, commercial vacancy rates on Main Street have dropped from 14 percent to under 6 percent in less than a year. <span class=\"marker\">— [3] —</span>. \"Several independent cafés and a regional bookstore signed multi-year leases specifically because they expect thousands of additional commuters to pass through the district every day,\" said Diane Kwon, president of the Oakridge Chamber of Commerce.</p>\n        <p>Not all residents, however, have welcomed the rapid pace of development without reservation. A coalition of neighborhood groups has expressed concern that rising commercial rents could eventually push out longtime family-owned shops near the stations. In response, the Riverdale City Council voted last Tuesday to establish a $3 million small-business stabilization fund offering low-interest renovation grants to independent merchants operating within half a kilometer of any Blue Line stop. <span class=\"marker\">— [4] —</span>.</p>\n        <p>To celebrate the launch, the RTA will offer free rides on all Blue Line trains during the first weekend of December. Updated timetables and fare zone maps are now available on the agency's Web site.</p>\n      </div>\n    ", "questions": [{"num": 30, "text": "What is reported about the Blue Line modernization project?", "options": ["It went $11 million over its original budget.", "It will be completed earlier than initially planned.", "It will extend the rail line beyond Oakridge.", "It experienced major delays due to severe weather."], "answer": 1, "explanation": "第1段落に <em>on track to finish two months ahead of schedule</em>（予定より2か月早く完了する見込み）と報じられています。"}, {"num": 31, "text": "According to Mr. Alvarez, how did the RTA speed up construction?", "options": ["By hiring additional international engineering firms", "By closing the rail line for several full weekends", "By postponing the renovation of suburban stations", "By keeping the existing diesel locomotives in service"], "answer": 1, "explanation": "第3段落に、夜間の小刻みな工事をやめ、昨春に6週連続で週末に路線を閉鎖して（<em>close the corridor for six consecutive weekends</em>）一気に施工したとあります。"}, {"num": 32, "text": "How has the Riverdale City Council addressed neighborhood concerns?", "options": ["By capping monthly rents for all Main Street properties", "By offering free commuter passes to local shop owners", "By creating a grant program for nearby independent businesses", "By limiting the size of the new park-and-ride garage"], "answer": 2, "explanation": "第5段落に、駅半径500m以内の個人商店向けに低利の改修助成金を提供する300万ドル規模の基金を設立したとあります。"}, {"num": 33, "text": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"As a result, daily ridership had declined steadily over the past decade as frustrated commuters turned to driving.\"", "options": ["[1]", "[2]", "[3]", "[4]"], "answer": 0, "explanation": "直前の「老朽化したディーゼル機関車や天候による信号故障に長年悩まされていた」という原因を受け、<strong>[1]</strong> に入れることで「その結果、不満を持った通勤客が車に移行し、利用者数が減少していた」と論理が繋がります。"}]}, {"id": 10, "title": "第10回：業界特集記事", "docType": "Feature Article", "wordCount": "約490語", "range": "Questions 34–37", "instruction": "Questions 34–37 refer to the following article.", "passageHtml": "\n      <div class=\"doc-box doc-article\">\n        <div class=\"article-head\">\n          <h3>Vertical Farming Enters a More Pragmatic Era</h3>\n          <div class=\"article-byline\">By Priya Subramanian | Business &amp; Agriculture Weekly</div>\n        </div>\n        <p>Five years ago, indoor vertical farming was widely hailed as an imminent revolution in global food production. Backed by billions of dollars in venture capital, startups across North America and Europe converted vacant warehouses into towering, climate-controlled greenhouses where leafy greens grew under banks of purple LED lights without soil or pesticides. Today, however, the industry looks considerably different. Following a wave of high-profile bankruptcies and facility closures driven by surging electricity prices, surviving operators are abandoning sweeping promises to feed the world and instead focusing on narrow, profitable niches.</p>\n        <p>\"The early hype ignored a basic law of economics: sunlight is free, while artificial lighting and industrial air conditioning are extraordinarily expensive,\" says Dr. Henrik Lindqvist, an agricultural economist at Northern University. \"When energy rates spiked two years ago, farms that tried to compete head-to-head with conventional outdoor growers on commodity lettuce simply couldn't make the math work.\" <span class=\"marker\">— [1] —</span>.</p>\n        <p>Companies that have weathered the downturn share several disciplined strategies. Rather than building massive, centralized mega-farms on the outskirts of cities, firms such as <strong>Verdant Stack</strong> and <strong>UrbanHarvest Co.</strong> are installing compact, modular growing units directly behind regional grocery distribution centers. <span class=\"marker\">— [2] —</span>. By slashing refrigerated trucking distances from thousands of kilometers to mere meters, these operators cut spoilage rates by up to 40 percent and extend retail shelf life by nearly a week—advantages that supermarket chains are willing to pay a modest premium for.</p>\n        <p>Equally important is crop selection. Most profitable indoor growers have shifted away from standard iceberg and romaine lettuce toward high-margin culinary herbs, microgreens, and specialty strawberries that are fragile to transport and command higher retail prices. <span class=\"marker\">— [3] —</span>. Technological refinements have also lowered operating costs. Advances in spectrum-tuned LEDs have reduced electricity consumption per kilogram of produce by roughly 28 percent since 2021, while automated vision systems now detect nutrient deficiencies days before they become visible to the human eye.</p>\n        <p>Industry analysts emphasize that vertical farming is unlikely to replace open-field agriculture for staple crops like wheat, corn, or soybeans anytime soon. <span class=\"marker\">— [4] —</span>. Yet as extreme weather events increasingly disrupt traditional growing regions, grocery executives view indoor farms as a valuable hedge against supply chain shocks. \"We don't expect vertical farms to supply 100 percent of our produce aisle,\" notes Sandra Morales, head of fresh sourcing at FreshMart Supermarkets. \"Even if they reliably provide 15 percent of our herbs and berries year-round regardless of droughts or frosts, they earn their place in our network.\"</p>\n      </div>\n    ", "questions": [{"num": 34, "text": "What is the main idea of the article?", "options": ["Vertical farming has been completely replaced by traditional outdoor farming.", "Surviving vertical farms are adopting more focused and cost-effective business models.", "Rising labor shortages have forced supermarkets to stop buying indoor produce.", "Venture capital investment in indoor agriculture has reached an all-time high."], "answer": 1, "explanation": "初期の誇大宣伝と倒産ラッシュを経て、生き残った企業がニッチ作物・配送拠点併設・省エネ技術など現実的で採算の取れるモデルへ移行していることを論じています。"}, {"num": 35, "text": "Why are companies like Verdant Stack placing modular units near grocery distribution centers?", "options": ["To gain access to cheaper municipal electricity rates", "To reduce transportation spoilage and keep produce fresh longer", "To receive government subsidies for urban warehouse renovation", "To allow supermarket shoppers to harvest their own vegetables"], "answer": 1, "explanation": "第3段落に、冷蔵輸送距離を大幅に短縮することで廃棄率（<em>spoilage rates</em>）を最大40%削減し、店頭での鮮度保持期間を約1週間延ばせるとあります。"}, {"num": 36, "text": "What is NOT mentioned as a way vertical farms have improved profitability?", "options": ["Growing higher-value crops such as culinary herbs and berries", "Using more energy-efficient LED lighting systems", "Employing automated vision tools to spot nutrient issues early", "Selling excess solar power back to local utility grids"], "answer": 3, "explanation": "第4段落に(A)高単価作物、(B)省エネLED、(C)自動画像診断が挙げられていますが、余剰太陽光電力の売電（D）は言及されていません。"}, {"num": 37, "text": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"These staple grains require far more physical space and energy than indoor facilities can economically provide.\"", "options": ["[1]", "[2]", "[3]", "[4]"], "answer": 3, "explanation": "挿入文の <em>These staple grains</em>（これらの主要穀物）が、直前の <em>staple crops like wheat, corn, or soybeans</em> を直接受けており、<strong>[4]</strong> に入れるのが最適です。"}]}];
+    const LETTERS = ["A", "B", "C", "D"];
+    const STORAGE_KEY = "toeic_part7_single_progress_v1";
+
+    let progress = loadProgress();
+    let currentSetId = null;
+    let currentAnswers = {};
+    let isGraded = false;
+
+    // Timer state
+    let timerSeconds = 0;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    function loadProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {}
+    }
+
+    // Timer functions
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      timerRunning = true;
+      document.getElementById("timerToggleBtn").textContent = "一時停止";
+      timerInterval = setInterval(() => {
+        timerSeconds++;
+        document.getElementById("timerDisplay").textContent = formatTime(timerSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = null;
+      timerRunning = false;
+      document.getElementById("timerToggleBtn").textContent = "再開";
+    }
+
+    function resetTimer(autoStart = true) {
+      timerSeconds = 0;
+      document.getElementById("timerDisplay").textContent = "00:00";
+      if (autoStart) startTimer();
+      else stopTimer();
+    }
+
+    document.getElementById("timerToggleBtn").addEventListener("click", () => {
+      if (timerRunning) stopTimer();
+      else startTimer();
+    });
+
+    document.getElementById("timerResetBtn").addEventListener("click", () => {
+      resetTimer(true);
+    });
+
+    // Render Home
+    function renderHome() {
+      stopTimer();
+      currentSetId = null;
+      document.getElementById("homeView").classList.remove("hidden");
+      document.getElementById("quizView").classList.add("hidden");
+      document.getElementById("headerHomeBtn").classList.add("hidden");
+      document.getElementById("timerBox").classList.remove("active");
+
+      const grid = document.getElementById("setsGrid");
+      grid.innerHTML = "";
+
+      let completedCount = 0;
+      let totalCorrect = 0;
+      let totalAnswered = 0;
+
+      SETS.forEach((set) => {
+        const rec = progress[set.id];
+        if (rec) {
+          completedCount++;
+          totalCorrect += rec.correct;
+          totalAnswered += rec.total;
+        }
+
+        const card = document.createElement("div");
+        card.className = "set-card";
+        card.onclick = () => openSet(set.id);
+
+        const badgeHtml = rec
+          ? `<span class="status-badge status-done">採点済 ${rec.correct}/${rec.total}</span>`
+          : `<span class="status-badge status-todo">未挑戦</span>`;
+
+        card.innerHTML = `
+          <div>
+            <div class="set-card-top">
+              <div>
+                <span class="set-num">SET ${set.id}</span>
+                <h3 class="set-title">${set.title}</h3>
+                <div class="set-doc-type">${set.docType}</div>
+              </div>
+              ${badgeHtml}
+            </div>
+          </div>
+          <div class="set-meta">
+            <span>${set.wordCount}</span>
+            <span>全${set.questions.length}問（${set.range}）</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById("statCompleted").textContent = `${completedCount} / ${SETS.length}`;
+      document.getElementById("statAccuracy").textContent =
+        totalAnswered > 0 ? `${Math.round((totalCorrect / totalAnswered) * 100)}%` : "--%";
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Open Set
+    function openSet(setId) {
+      const set = SETS.find((s) => s.id === setId);
+      if (!set) return;
+
+      currentSetId = setId;
+      currentAnswers = {};
+      isGraded = false;
+
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("quizView").classList.remove("hidden");
+      document.getElementById("headerHomeBtn").classList.remove("hidden");
+      document.getElementById("timerBox").classList.add("active");
+
+      document.getElementById("quizTitle").textContent = `${set.title}（${set.docType}）`;
+      document.getElementById("quizSub").textContent = `${set.wordCount} ・ 全${set.questions.length}問 ・ ${set.range}`;
+      document.getElementById("passageInstruction").textContent = set.instruction;
+      document.getElementById("passageContent").innerHTML = set.passageHtml;
+
+      document.getElementById("prevSetBtn").disabled = setId <= 1;
+      document.getElementById("nextSetBtn").disabled = setId >= SETS.length;
+
+      document.getElementById("resultBanner").classList.remove("show");
+      document.getElementById("gradeBtn").disabled = false;
+      document.getElementById("gradeBtn").textContent = "採点する";
+
+      renderQuestions(set);
+      resetTimer(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestions(set) {
+      const list = document.getElementById("questionsList");
+      list.innerHTML = "";
+
+      set.questions.forEach((q, qIdx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.id = `q-card-${q.num}`;
+
+        const optionsHtml = q.options
+          .map(
+            (opt, oIdx) => `
+            <label class="option-label" id="opt-${q.num}-${oIdx}">
+              <input type="radio" name="q_${q.num}" value="${oIdx}" />
+              <span class="opt-letter">(${LETTERS[oIdx]})</span>
+              <span>${opt}</span>
+            </label>
+          `
+          )
+          .join("");
+
+        card.innerHTML = `
+          <div class="q-header">
+            <div class="q-text">${q.num}. ${q.text}</div>
+            <span class="q-judge" id="judge-${q.num}"></span>
+          </div>
+          <div class="options-list">${optionsHtml}</div>
+          <div class="explanation-box" id="exp-${q.num}">
+            <div class="ans-tag">正解：(${LETTERS[q.answer]})</div>
+            <div>${q.explanation}</div>
+          </div>
+        `;
+        list.appendChild(card);
+
+        // Attach radio listeners
+        q.options.forEach((_, oIdx) => {
+          const label = document.getElementById(`opt-${q.num}-${oIdx}`);
+          const input = label.querySelector("input");
+          input.addEventListener("change", () => {
+            if (isGraded) return;
+            currentAnswers[q.num] = oIdx;
+            q.options.forEach((__, idx2) => {
+              document.getElementById(`opt-${q.num}-${idx2}`).classList.toggle("selected", idx2 === oIdx);
+            });
+          });
+        });
+      });
+    }
+
+    function gradeCurrentSet() {
+      const set = SETS.find((s) => s.id === currentSetId);
+      if (!set || isGraded) return;
+
+      const unanswered = set.questions.filter((q) => currentAnswers[q.num] === undefined);
+      if (unanswered.length > 0) {
+        const ok = confirm(`未回答の問題が ${unanswered.length} 問あります。このまま採点しますか？`);
+        if (!ok) return;
+      }
+
+      isGraded = true;
+      stopTimer();
+
+      let correctCount = 0;
+
+      set.questions.forEach((q) => {
+        const chosen = currentAnswers[q.num];
+        const isCorrect = chosen === q.answer;
+        if (isCorrect) correctCount++;
+
+        const card = document.getElementById(`q-card-${q.num}`);
+        card.classList.add(isCorrect ? "graded-correct" : "graded-wrong");
+
+        const judge = document.getElementById(`judge-${q.num}`);
+        judge.classList.add("show", isCorrect ? "ok" : "ng");
+        judge.textContent = isCorrect ? "正解" : chosen === undefined ? "未回答" : "不正解";
+
+        q.options.forEach((_, oIdx) => {
+          const label = document.getElementById(`opt-${q.num}-${oIdx}`);
+          const input = label.querySelector("input");
+          input.disabled = true;
+          label.classList.remove("selected");
+          if (oIdx === q.answer) {
+            label.classList.add("correct-opt");
+          } else if (oIdx === chosen && !isCorrect) {
+            label.classList.add("wrong-opt");
+          }
+        });
+
+        document.getElementById(`exp-${q.num}`).classList.add("show");
+      });
+
+      const total = set.questions.length;
+      const rate = Math.round((correctCount / total) * 100);
+
+      progress[set.id] = {
+        correct: correctCount,
+        total: total,
+        time: timerSeconds
+      };
+      saveProgress();
+
+      document.getElementById("resultScore").textContent = `スコア：${correctCount} / ${total} 問正解（${rate}%）`;
+      document.getElementById("resultMsg").textContent = `解答時間：${formatTime(timerSeconds)} ｜ 各設問の解説を確認できます。`;
+      document.getElementById("resultBanner").classList.add("show");
+
+      document.getElementById("gradeBtn").disabled = true;
+      document.getElementById("gradeBtn").textContent = "採点済み";
+
+      document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    // Button bindings
+    document.getElementById("brandHomeBtn").addEventListener("click", renderHome);
+    document.getElementById("headerHomeBtn").addEventListener("click", renderHome);
+    document.getElementById("gradeBtn").addEventListener("click", gradeCurrentSet);
+    document.getElementById("retryBtn").addEventListener("click", () => openSet(currentSetId));
+    document.getElementById("retryBtnTop").addEventListener("click", () => openSet(currentSetId));
+    document.getElementById("prevSetBtn").addEventListener("click", () => {
+      if (currentSetId > 1) openSet(currentSetId - 1);
+    });
+    document.getElementById("nextSetBtn").addEventListener("click", () => {
+      if (currentSetId < SETS.length) openSet(currentSetId + 1);
+    });
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      if (confirm("全10回の採点記録をリセットしますか？")) {
+        progress = {};
+        saveProgress();
+        renderHome();
+      }
+    });
+
+    // Initial render
+    renderHome();
+  </script>
+</body>
+</html>
